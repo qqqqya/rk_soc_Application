@@ -16,24 +16,24 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # TCP可执行目标
 # ========================================
 
-add_executable(tcp_server tcp/tcp_server.c)
+add_executable(tcp_server tcp/tcp_server.c spi/spi.c)
 
-add_executable(tcp_client tcp/tcp_client.c)
+add_executable(tcp_client tcp/tcp_client.c spi/spi.c)
 
 # ========================================
 # UDP可执行目标
 # 完成UDP代码之后取消以下注释
 # ========================================
 
-# add_executable(udp_server udp/udp_server.c)
-# add_executable(udp_client udp/udp_client.c)
+add_executable(udp_server udp/udp_server.c)
+add_executable(udp_client udp/udp_client.c)
 
 # 将所有可执行目标统一放入变量
 set(APP_TARGETS
     tcp_server
     tcp_client
-    # udp_server
-    # udp_client
+    udp_server
+    udp_client
 )
 
 # 为每一个可执行目标统一配置
@@ -42,6 +42,7 @@ foreach(TARGET_NAME IN LISTS APP_TARGETS)
     target_include_directories(${TARGET_NAME} PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/common
         ${CMAKE_CURRENT_SOURCE_DIR}/tcp
+        ${CMAKE_CURRENT_SOURCE_DIR}/spi
     )
 
     target_compile_options(${TARGET_NAME} PRIVATE

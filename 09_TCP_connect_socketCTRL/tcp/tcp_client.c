@@ -5,6 +5,7 @@
 #include "net_common.h"
 #include "tcp_common.h"
 
+#include "spi.h"//delay_us
 #define SERVER_IP      "192.168.100.2"
 #define SERVER_PORT    8080
 #define RX_BUF_SIZE    256
@@ -52,17 +53,20 @@ int main(int argc, char *argv[]){
 
     /* 4. 发送请求 */
     const char tx[] = "PING_FROM_HOST(ubuntu****)\n";
-
-    if (tcp_send_all(fd, tx, sizeof(tx) - 1) < 0){
-        perror("TCP send");
-        close(fd);
-        return 1;
+        for(int i=0;i<5;i++){
+        if (tcp_send_all(fd, tx, sizeof(tx) - 1) < 0){
+            perror("TCP send");
+            close(fd);
+            return 1;
+        }
+        // delay_us(1000000);//1s
     }
 
     printf("TX: %s", tx);
 
     /* 5. 等待服务端响应 */
     char rx_buf[RX_BUF_SIZE] = {0};
+    for(int i=0;i<5;i++){
     ssize_t n = tcp_recv_line(fd, rx_buf, sizeof(rx_buf));
 
     if (n <= 0){
@@ -74,6 +78,7 @@ int main(int argc, char *argv[]){
 
         close(fd);
         return 1;
+    }
     }
 
     printf("RX: %s", rx_buf);
