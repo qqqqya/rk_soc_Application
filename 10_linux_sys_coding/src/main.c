@@ -88,7 +88,7 @@ int main(int argc, char *argv[]){
         }
         // 等待两个工作线程全部执行结束
         pthread_join(sample_thread, NULL);
-        pthread_join(network_thread, NULL);
+        pthread_join(network_thread, NULL);//等待  避免main完成之后强杀其他线程
     }
 
     double t1 = monotonic_seconds();
