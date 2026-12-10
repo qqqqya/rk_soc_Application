@@ -71,7 +71,7 @@
 int main(int argc, char *argv[]){
     const char *device = SPI_DEVICE;
 
-    // 支持运行时指定不同SPI设备
+    // 支持运行时指定不同SPI设备---命令行输入可选参数
     if (argc > 1){
         device = argv[1];
     }

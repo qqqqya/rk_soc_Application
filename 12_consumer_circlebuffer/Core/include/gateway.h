@@ -4,6 +4,7 @@
 #include "sample_queue.h"
 
 typedef struct {
+    int spifd;
     sample_queue_t queue;
     int sample_period_ms;       // 模拟采集间隔
     int upload_process_ms;      // 模拟上传端每批数据处理耗时

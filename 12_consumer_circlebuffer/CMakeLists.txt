@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.16)
 # 1. 项目基本信息
 # ==================================================
 set(APP_PROJECT_NAME "rk3576_demo")
-set(APP_EXE_NAME "circlebuf_thread_rk")
+set(APP_EXE_NAME "enc_ver_circlebuf_thread_rk")
 
 project(${APP_PROJECT_NAME}
     VERSION 1.0.0
@@ -47,17 +47,22 @@ add_executable(${APP_EXE_NAME})
 # Add sources to executable
 target_sources(${APP_EXE_NAME} PRIVATE
     # Add user sources here
-    src/main.c
-    src/worker.c
-    src/counter.c
+    Core/src/main.c
+    Core/src/worker.c
+    Core/src/counter.c
 
-    src/sample_queue.c
-    src/gateway.c
-    src/mock_sensor.c
+    Core/src/sample_queue.c
+    Core/src/gateway.c
+    # Core/src/mock_sensor.c
+
+    DRIVER/encoder/as5047p.c
+    DRIVER/spi/spi.c
 )
 # 头文件搜索路径，让 main.c 能找到 protocol.h
 target_include_directories(${APP_EXE_NAME} PRIVATE
-    include
+    Core/include
+    DRIVER/encoder
+    DRIVER/spi
 )
 
 
