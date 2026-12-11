@@ -57,7 +57,7 @@ static void *producer_thread(void *arg){
             continue;
         }
 
-        // 转存采集到的样本--到array sample--进行入队
+        // 转存采集到的样本--到array sample--后续进行入队
         sample_t sample = {
             .seq = (uint32_t)i,
             .time_ns = now_ns,
@@ -70,6 +70,7 @@ static void *producer_thread(void *arg){
 
         // 队列满时记录丢弃，但继续进行下一次采样。
         int rc = queue_push(&app->queue, &sample);// 向队列中入队样本--传感器采集到的data
+                            //q->count++  队列中有效数据
         if (rc < 0){
             fprintf(stderr, "[SAMPLE] queue_push failed\n");
             break;
@@ -78,7 +79,7 @@ static void *producer_thread(void *arg){
             printf("[SAMPLE] DROP seq=%u (queue full)\n", sample.seq);
         }
 
-        sleep_ms(app->sample_period_ms);
+        sleep_ms(app->sample_period_ms);// -------------模拟传感器采样间隔
     }
 
     // 采集线程结束，向消费者声明不会再产生新数据。
@@ -110,7 +111,7 @@ static void *consumer_thread(void *arg){
         printf("[UPLOAD] batch=%u n=%d seq_first=%u seq_last=%u\n",
                batch_no, n, batch[0].seq, batch[n-1].seq);
         // 打印第一个样本的角度与转速
-        printf("angle_deg: %f rpm: %f\n", batch[0].angle_deg, batch[0].rpm);
+        // printf("angle_deg: %f rpm: %f\n", batch[0].angle_deg, batch[0].rpm);
 
         // 模拟上位机发送、日志写盘或业务处理耗时。
         // 不在持锁期间 sleep，避免让采集线程无法入队。

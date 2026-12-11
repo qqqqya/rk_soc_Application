@@ -10,6 +10,8 @@
 #define SAMPLE_QUEUE_CAPACITY 32U
 #define SAMPLE_BATCH_SIZE 10U
 
+
+/// @brief 样本结构体，包含采样序号、时间戳、角度、转速。
 typedef struct {
     uint32_t seq;           // 采样序号：用于发现间断、丢样
     uint64_t time_ns;       // CLOCK_MONOTONIC 时间戳（纳秒）
@@ -17,6 +19,7 @@ typedef struct {
     double rpm;             // 模拟转速
 } sample_t;
 
+/// @brief 样本队列结构体，包含样本数组、头尾指针、有效样本数、关闭标志、成功入队数量、丢弃数量、成功出队数量、互斥锁、条件变量。
 typedef struct {
     sample_t items[SAMPLE_QUEUE_CAPACITY];// circle buf容量32  样本存储数组
     size_t head;            // 下一个读取位置
